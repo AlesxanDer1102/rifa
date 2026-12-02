@@ -19,7 +19,7 @@ export function Receipt({ receipt, returning }: { receipt: StoredReceipt; return
       <h2 id="receipt-title" className="mt-1 text-2xl font-bold">
         Comprobante de participación
       </h2>
-      <p className="mt-1 text-sm text-slate-600">Rifa Pro Navidad 2026 - SINATPSI</p>
+      <p className="mt-1 text-sm text-slate-600">2da Rifa Pro Navidad 2026 - SINATPSI</p>
       <dl className="mt-4 space-y-2 text-sm">
         <div>
           <dt className="font-medium text-slate-500">Participante</dt>

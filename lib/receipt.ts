@@ -4,7 +4,7 @@ export interface StoredReceipt {
   createdAt: string;
 }
 
-export const RECEIPT_KEY = "rifa-receipt-v2";
+export const RECEIPT_KEY = "rifa-receipt-v3";
 
 export function saveReceipt(receipt: StoredReceipt): void {
   try {

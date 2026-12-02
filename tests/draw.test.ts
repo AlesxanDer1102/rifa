@@ -37,19 +37,25 @@ afterAll(async () => {
 });
 
 describe("draw (PGlite)", () => {
-  it("starts at the 3rd prize, spin 1, with every sold number eligible", async () => {
+  it("starts at the 5th prize, spin 1, with every sold number eligible", async () => {
     const state = await getDrawState(db);
-    expect(state).toMatchObject({ currentPrize: 3, nextSpinIndex: 1, eligibleCount: 24 });
+    expect(state).toMatchObject({ currentPrize: 5, nextSpinIndex: 1, eligibleCount: 24 });
     expect(state.spins).toEqual([]);
   });
 
-  it("draws prizes in order 3 -> 2 -> 1 with the 3rd spin as winner", async () => {
+  it("draws prizes in order 5 -> 4 -> 3 -> 2 -> 1 with the 3rd spin as winner", async () => {
     const seen: [number, number, boolean][] = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 15; i++) {
       const { spin: s } = await spinOk();
       seen.push([s.prizeRank, s.spinIndex, s.isWinner]);
     }
     expect(seen).toEqual([
+      [5, 1, false],
+      [5, 2, false],
+      [5, 3, true],
+      [4, 1, false],
+      [4, 2, false],
+      [4, 3, true],
       [3, 1, false],
       [3, 2, false],
       [3, 3, true],
@@ -77,19 +83,19 @@ describe("draw (PGlite)", () => {
 
   it("excludes winners from later rounds", async () => {
     const winners: number[] = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 15; i++) {
       const { spin: s, eligibleBefore } = await spinOk();
       for (const w of winners) expect(eligibleBefore).not.toContain(w);
       if (s.isWinner) winners.push(s.number);
     }
-    expect(new Set(winners).size).toBe(3);
+    expect(new Set(winners).size).toBe(5);
   });
 
   it("makes non-winning numbers of a round eligible again in the next round", async () => {
     const r3 = [await spinOk(), await spinOk(), await spinOk()];
     expect(r3.map((r) => r.spin.number)).toEqual([1, 2, 3]);
     const next = await spinOk();
-    // 1 and 2 were discarded in round 3 only; 3 won and stays out.
+    // 1 and 2 were discarded in round 5 only; 3 won and stays out.
     expect(next.eligibleBefore).toContain(1);
     expect(next.eligibleBefore).toContain(2);
     expect(next.eligibleBefore).not.toContain(3);
@@ -101,8 +107,8 @@ describe("draw (PGlite)", () => {
     expect((await getDrawState(db)).eligibleCount).toBe(23);
     await spinOk();
     await spinOk(); // winner -> next round pool = 24 - 1
-    expect(await getDrawState(db)).toMatchObject({ currentPrize: 2, nextSpinIndex: 1, eligibleCount: 23 });
-    for (let i = 0; i < 6; i++) await spinOk();
+    expect(await getDrawState(db)).toMatchObject({ currentPrize: 4, nextSpinIndex: 1, eligibleCount: 23 });
+    for (let i = 0; i < 12; i++) await spinOk();
     expect(await getDrawState(db)).toMatchObject({ currentPrize: null, nextSpinIndex: null, eligibleCount: 0 });
     expect(await spin(db, first)).toEqual({ ok: false, reason: "finished" });
   });
@@ -125,7 +131,7 @@ describe("draw (PGlite)", () => {
   it("enforces uniqueness of (prize_rank, spin_index) at the database level", async () => {
     await spinOk();
     const dup = client.exec(
-      "INSERT INTO draw_spins (prize_rank, spin_index, number, participant_name, is_winner) VALUES (3, 1, 5, 'X', false)",
+      "INSERT INTO draw_spins (prize_rank, spin_index, number, participant_name, is_winner) VALUES (5, 1, 5, 'X', false)",
     );
     await expect(dup).rejects.toMatchObject({ code: "23505" });
   });
@@ -134,23 +140,23 @@ describe("draw (PGlite)", () => {
     await spinOk();
     await spinOk();
     await resetDraw(db);
-    expect(await getDrawState(db)).toMatchObject({ currentPrize: 3, nextSpinIndex: 1, eligibleCount: 24 });
+    expect(await getDrawState(db)).toMatchObject({ currentPrize: 5, nextSpinIndex: 1, eligibleCount: 24 });
   });
 
   it("listWinners returns only winning spins, ordered by prize rank", async () => {
     expect(await listWinners(db)).toEqual([]);
-    for (let i = 0; i < 4; i++) await spinOk(); // 3rd prize complete + 2nd prize spin 1
+    for (let i = 0; i < 4; i++) await spinOk(); // 5th prize complete + 4th prize spin 1
     const winners = await listWinners(db);
     expect(winners).toHaveLength(1);
     const state = await getDrawState(db);
     expect(state.spins).toHaveLength(4);
     const winnerSpin = state.spins.find((s) => s.isWinner)!;
     expect(winners[0]).toMatchObject({
-      prizeRank: 3,
+      prizeRank: 5,
       number: winnerSpin.number,
       participantName: winnerSpin.participantName,
     });
-    for (let i = 0; i < 5; i++) await spinOk();
-    expect((await listWinners(db)).map((w) => w.prizeRank)).toEqual([1, 2, 3]);
+    for (let i = 0; i < 11; i++) await spinOk();
+    expect((await listWinners(db)).map((w) => w.prizeRank)).toEqual([1, 2, 3, 4, 5]);
   });
 });

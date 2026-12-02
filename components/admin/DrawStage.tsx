@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { resetDrawAction, spinAction, type SpinActionResult } from "@/app/admin/actions";
-import { PRIZES } from "@/lib/constants";
+import { DRAW_ORDER, PRIZES, SPINS_PER_PRIZE, type PrizeRank } from "@/lib/constants";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { Confetti } from "./Confetti";
 
 export interface DrawSpinView {
   id: number;
-  prizeRank: 1 | 2 | 3;
+  prizeRank: PrizeRank;
   spinIndex: 1 | 2 | 3;
   number: number;
   participantName: string;
@@ -22,11 +22,9 @@ interface Props {
 }
 
 type Phase = "idle" | "pending" | "rolling";
-type Rank = 1 | 2 | 3;
+type Rank = PrizeRank;
 type SpinFailure = Extract<SpinActionResult, { ok: false }>["reason"];
 
-/** Prizes are drawn from the last place to the first. */
-const DRAW_ORDER: readonly Rank[] = [3, 2, 1];
 const ROLL_MS = 3200;
 
 const pad = (n: number) => String(n).padStart(4, "0");
@@ -44,7 +42,7 @@ const ERROR_MESSAGES: Record<SpinFailure, string> = {
 function deriveRound(spins: DrawSpinView[]): { prize: Rank | null; nextSpin: 1 | 2 | 3 | null } {
   for (const prize of DRAW_ORDER) {
     const done = spins.filter((s) => s.prizeRank === prize).length;
-    if (done < 3) return { prize, nextSpin: (done + 1) as 1 | 2 | 3 };
+    if (done < SPINS_PER_PRIZE) return { prize, nextSpin: (done + 1) as 1 | 2 | 3 };
   }
   return { prize: null, nextSpin: null };
 }
@@ -228,7 +226,7 @@ export function DrawStage({ initialSpins, eligibleCount }: Props) {
                   🎄
                 </p>
                 <h2 className="text-3xl font-extrabold text-amber-300 sm:text-4xl">¡Sorteo finalizado!</h2>
-                <p className="text-sm text-red-100">Los tres premios ya tienen ganador. Revisa el resumen.</p>
+                <p className="text-sm text-red-100">Los {PRIZES.length} premios ya tienen ganador. Revisa el resumen.</p>
               </div>
             ) : (
               <>
@@ -378,7 +376,7 @@ export function DrawStage({ initialSpins, eligibleCount }: Props) {
         onCancel={() => setConfirmReset(false)}
       >
         <p>
-          Se borrarán todos los giros y ganadores registrados y el sorteo empezará de nuevo desde el 3er premio. Esta
+          Se borrarán todos los giros y ganadores registrados y el sorteo empezará de nuevo desde el {PRIZES[PRIZES.length - 1].place}. Esta
           acción no se puede deshacer.
         </p>
       </ConfirmDialog>

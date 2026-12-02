@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AvailabilityBoard } from "@/components/AvailabilityBoard";
 
 export const metadata: Metadata = {
-  title: "Disponibilidad | Rifa Pro Navidad 2026 | SINATPSI",
+  title: "Disponibilidad | 2da Rifa Pro Navidad 2026 | SINATPSI",
 };
 
 export default function AvailabilityPage() {

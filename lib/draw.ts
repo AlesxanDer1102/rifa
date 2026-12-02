@@ -3,13 +3,10 @@ import { asc, eq } from "drizzle-orm";
 import type { AppDb } from "@/db/types";
 import { drawSpins, members, participants, tickets } from "@/db/schema";
 import { findPgError } from "./claim";
+import { DRAW_ORDER, SPINS_PER_PRIZE, type PrizeRank } from "./constants";
 
-export type PrizeRank = 1 | 2 | 3;
+export { DRAW_ORDER, SPINS_PER_PRIZE, type PrizeRank };
 export type SpinIndex = 1 | 2 | 3;
-
-/** Prizes are drawn from the last place to the first. */
-export const DRAW_ORDER: readonly PrizeRank[] = [3, 2, 1];
-export const SPINS_PER_PRIZE = 3;
 
 export interface DrawSpin {
   id: number;
@@ -23,7 +20,7 @@ export interface DrawSpin {
 
 export interface DrawState {
   spins: DrawSpin[];
-  /** Prize currently being drawn (3 -> 2 -> 1), or null when the draw is finished. */
+  /** Prize currently being drawn (5 -> 4 -> 3 -> 2 -> 1), or null when the draw is finished. */
   currentPrize: PrizeRank | null;
   /** Spin number (1..3) that comes next in the current round, or null when finished. */
   nextSpinIndex: SpinIndex | null;
@@ -45,7 +42,7 @@ type Randomizer = (minInclusive: number, maxExclusive: number) => number;
 const UNIQUE_VIOLATION = "23505";
 
 async function loadSpins(db: AppDb): Promise<DrawSpin[]> {
-  // Chronological order is the natural reading order (3rd prize first).
+  // Chronological order is the natural reading order (last prize first).
   const rows = await db.select().from(drawSpins).orderBy(asc(drawSpins.id));
   return rows.map((r) => ({
     id: r.id,

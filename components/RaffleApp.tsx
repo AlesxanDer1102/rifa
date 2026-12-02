@@ -262,7 +262,7 @@ export function RaffleApp() {
         <section role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-center">
           <h2 className="text-xl font-bold">Registro cerrado</h2>
           <p className="mt-1 text-slate-700">
-            Ya no se aceptan nuevos registros. Gracias por participar en la Rifa Pro Navidad 2026.
+            Ya no se aceptan nuevos registros. Gracias por participar en la 2da Rifa Pro Navidad 2026.
           </p>
         </section>
         {availabilityLink}

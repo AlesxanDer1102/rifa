@@ -9,8 +9,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Rifa Pro Navidad 2026 | SINATPSI",
-  description: "Elige tus 12 números para la Rifa Pro Navidad 2026 de SINATPSI.",
+  title: "2da Rifa Pro Navidad 2026 | SINATPSI",
+  description: "Elige tus 12 números para la 2da Rifa Pro Navidad 2026 de SINATPSI.",
   robots: { index: false, follow: false },
   icons: { icon: "/logo.jpeg", apple: "/logo.jpeg" },
   openGraph: { images: ["/logo.jpeg"] },

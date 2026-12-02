@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { endAdminSession, isAdmin, safeEqual, startAdminSession } from "@/lib/admin-session";
 import { releaseParticipant } from "@/lib/claim";
-import { resetDraw, spin, type DrawSpin } from "@/lib/draw";
+import { resetDraw, spin, type DrawSpin, type PrizeRank } from "@/lib/draw";
 import { getEnv } from "@/lib/env";
 
 export interface LoginState {
@@ -42,7 +42,7 @@ export type SpinActionResult =
       ok: true;
       number: number;
       participantName: string;
-      prizeRank: 1 | 2 | 3;
+      prizeRank: PrizeRank;
       spinIndex: 1 | 2 | 3;
       isWinner: boolean;
       /** Eligible numbers before the spin, so the client can animate through real numbers. */

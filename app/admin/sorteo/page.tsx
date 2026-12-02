@@ -6,7 +6,7 @@ import { LoginForm } from "@/components/admin/LoginForm";
 import { isAdmin } from "@/lib/admin-session";
 import { getDrawState } from "@/lib/draw";
 
-export const metadata: Metadata = { title: "Sorteo | Rifa Pro Navidad 2026" };
+export const metadata: Metadata = { title: "Sorteo | 2da Rifa Pro Navidad 2026" };
 export const dynamic = "force-dynamic";
 
 export default async function DrawPage() {

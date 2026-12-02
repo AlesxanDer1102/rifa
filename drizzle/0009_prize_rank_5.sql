@@ -1,0 +1,2 @@
+ALTER TABLE "draw_spins" DROP CONSTRAINT "draw_spins_prize_rank_range";--> statement-breakpoint
+ALTER TABLE "draw_spins" ADD CONSTRAINT "draw_spins_prize_rank_range" CHECK ("draw_spins"."prize_rank" between 1 and 5);

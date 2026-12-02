@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { getDb } from "@/db/client";
 import { DrawRules } from "@/components/DrawRules";
 import { WinnersAutoRefresh } from "@/components/WinnersAutoRefresh";
-import { DRAW_DATE_LABEL, PRIZES } from "@/lib/constants";
+import { DRAW_DATE_LABEL, PRIZES, type PrizeRank } from "@/lib/constants";
 import { listWinners } from "@/lib/draw";
 
-export const metadata: Metadata = { title: "Ganadores | Rifa Pro Navidad 2026 | SINATPSI" };
+export const metadata: Metadata = { title: "Ganadores | 2da Rifa Pro Navidad 2026 | SINATPSI" };
 export const dynamic = "force-dynamic";
 
 export default async function WinnersPage() {
@@ -18,7 +18,7 @@ export default async function WinnersPage() {
       <WinnersAutoRefresh active={!complete} />
       <header className="rounded-xl bg-white p-5 text-center shadow-sm ring-1 ring-slate-200">
         <p className="inline-block rounded-lg bg-brand-700 px-4 py-1.5 text-2xl font-extrabold tracking-[0.2em] text-white shadow-md sm:text-4xl">SINATPSI</p>
-        <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Ganadores de la Rifa Pro Navidad 2026</h1>
+        <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Ganadores de la 2da Rifa Pro Navidad 2026</h1>
         <p className="mt-2 text-slate-700">
           {winners.length === 0
             ? `Aún no hay ganadores. El sorteo es el ${DRAW_DATE_LABEL}. ¡Mucha suerte!`
@@ -33,7 +33,7 @@ export default async function WinnersPage() {
 
       <ol className="space-y-3">
         {PRIZES.map((prize, i) => {
-          const winner = byRank.get((i + 1) as 1 | 2 | 3);
+          const winner = byRank.get((i + 1) as PrizeRank);
           const padded = winner ? String(winner.number).padStart(4, "0") : "";
           return (
             <li

@@ -1,11 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { DRAW_DATE_LABEL, PRIZES, TICKETS_PER_PERSON } from "@/lib/constants";
+import { DRAW_DATE_LABEL, DRAW_ORDER as DRAW_RANKS, PRIZES, SPINS_PER_PRIZE, TICKETS_PER_PERSON } from "@/lib/constants";
 
-// Mirrors lib/draw.ts (DRAW_ORDER, SPINS_PER_PRIZE). That module is server-only, so it is not imported here.
-const SPINS_PER_PRIZE = 3;
-const DRAW_ORDER = [...PRIZES].reverse();
+const DRAW_ORDER = DRAW_RANKS.map((rank) => PRIZES[rank - 1]);
 
 /** Highlighted "important note" banner that opens the full draw rules in a modal. */
 export function DrawRules() {

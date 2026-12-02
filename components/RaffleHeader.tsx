@@ -53,14 +53,14 @@ export function RaffleHeader({
           className="h-auto w-24 shrink-0 sm:w-44"
         />
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold text-brand-800 sm:text-4xl">Rifa Pro Navidad 2026</h1>
+          <h1 className="text-2xl font-bold text-brand-800 sm:text-4xl">2da Rifa Pro Navidad 2026</h1>
           <p className="mt-2 text-sm text-slate-700 sm:text-base">
             Cada participante elige exactamente {TICKETS_PER_PERSON} números del 1 al {TOTAL_TICKETS}. Cada
             número cuesta S/ {TICKET_PRICE_PEN}. Sorteo: {DRAW_DATE_LABEL}.
           </p>
         </div>
       </div>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+      <ul className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {PRIZES.map((p) => (
           <li key={p.place} className="rounded-lg bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
             <span className="block text-xs font-medium uppercase text-slate-500">{p.place}</span>

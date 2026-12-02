@@ -9,7 +9,7 @@ import { TOTAL_TICKETS } from "@/lib/constants";
 import { formatLima } from "@/lib/csv";
 import { logoutAction } from "./actions";
 
-export const metadata: Metadata = { title: "Administración | Rifa Pro Navidad 2026" };
+export const metadata: Metadata = { title: "Administración | 2da Rifa Pro Navidad 2026" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
