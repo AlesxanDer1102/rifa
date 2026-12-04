@@ -13,11 +13,11 @@ export const RAFFLE_TITLE = "2da Rifa Pro Navidad 2026";
 export const DRAW_DATE_ISO = "2026-12-11";
 export const DRAW_DATE_LABEL = "11 de diciembre de 2026";
 export const PRIZES = [
-  { place: "1er premio", name: "Tablet Samsung" },
+  { place: "1er premio", name: "Tablet Samsung Galaxy Tab A11+ (6 GB RAM, 128 GB de almacenamiento)" },
   { place: "2do premio", name: "Ventilador Nex 16\" color negro" },
   { place: "3er premio", name: "Ventilador Nex 16\" color blanco" },
-  { place: "4to premio", name: "Cajón de panetones Donofrio (en caja, cada unidad)" },
-  { place: "5to premio", name: "Cajón de panetones Donofrio (en caja, cada unidad)" },
+  { place: "4to premio", name: "Caja de panetones Donofrio (6 unidades)" },
+  { place: "5to premio", name: "Caja de panetones Donofrio (6 unidades)" },
 ] as const;
 /** Prize rank: 1 is the top prize, PRIZES.length the last one drawn. */
 export type PrizeRank = 1 | 2 | 3 | 4 | 5;
